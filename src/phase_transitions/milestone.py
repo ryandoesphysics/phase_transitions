@@ -5,6 +5,34 @@ import matplotlib.pyplot as plt
 
 # generate n_x * n_y 2d array
 
+plt.rcParams.update(
+    {
+        "figure.facecolor": "none",
+        "axes.facecolor": "none",
+        "savefig.facecolor": "none",
+        "savefig.transparent": True,
+        "text.color": "white",
+        "axes.labelcolor": "white",
+        "axes.edgecolor": "white",
+        "xtick.color": "white",
+        "ytick.color": "white",
+        "legend.facecolor": "none",
+        "legend.edgecolor": "white",
+        "font.size": 20,
+        "lines.linewidth": 2.5,
+    }
+)
+
+plt.rcParams["font.family"] = "Times New Roman"
+plt.rcParams.update(
+    {
+        "text.usetex": False,  # no LaTeX needed
+        "font.family": "serif",
+        "font.serif": ["STIXGeneral"],  # very close to Times
+        "mathtext.fontset": "stix",  # math also looks like Times
+    }
+)
+
 
 def generate_lattice(n_x, n_y):
     lattice = np.random.rand(n_y, n_x)
@@ -110,8 +138,8 @@ def main():
         M_per_spin.append(m_per_spin(lattice))
 
     plt.plot(np.arange(1, n_sweeps + 1), M_per_spin)
-    plt.xlabel("Number of Sweeps")
-    plt.ylabel("Magnetisation per Spin")
+    # plt.xlabel("Number of Sweeps")
+    # plt.ylabel("Magnetisation per Spin")
     plt.show()
 
 
@@ -127,9 +155,54 @@ def main2():
         lattice = metropolis(lattice, J, B)
         M_per_spin.append(m_per_spin(lattice))
     plt.plot(np.arange(1, n_sweeps + 1), M_per_spin)
-    plt.xlabel("Number of Sweeps")
-    plt.ylabel("Magnetisation per Spin")
+    # plt.xlabel("Number of Sweeps")
+    # plt.ylabel("Magnetisation per Spin")
     plt.show()
 
 
-main2()
+# main2()
+
+L = generate_lattice(32, 32)
+
+
+def changingB(lattice):
+    J = 0.5
+    B = np.arange(-0.1, 0.11, 0.02)
+    N_x = 32
+    N_y = 32
+    n_sweeps = 30
+    for b in B:
+        l = lattice.copy()
+        M_per_spin = [m_per_spin(l)]
+        for n in range(n_sweeps):
+            l = metropolis(l, J, b)
+            M_per_spin.append(m_per_spin(l))
+        plt.plot(np.arange(0, n_sweeps + 1), M_per_spin, label=f"B = {b:.2f}")
+    # plt.xlabel("Number of Sweeps")
+    # plt.ylabel("Magnetisation per Spin")
+    plt.legend()
+    plt.show()
+
+
+def changingJ(lattice):
+    J = np.arange(0, 1.1, 0.1)
+    B = -0.05
+    N_x = 32
+    N_y = 32
+    n_sweeps = 30
+    for j in J:
+        l = lattice.copy()
+        M_per_spin = [m_per_spin(l)]
+        for n in range(n_sweeps):
+            l = metropolis(l, j, B)
+            M_per_spin.append(m_per_spin(l))
+        plt.plot(np.arange(0, n_sweeps + 1), M_per_spin, label=f"J = {j:.2f}")
+    # plt.xlabel("Number of Sweeps")
+    # plt.ylabel("Magnetisation per Spin")
+    plt.legend()
+    plt.show()
+
+
+# main2()
+# changingB(L)
+changingJ(L)
