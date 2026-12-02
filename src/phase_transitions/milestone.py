@@ -160,11 +160,6 @@ def main2():
     plt.show()
 
 
-# main2()
-
-L = generate_lattice(32, 32)
-
-
 def changingB(lattice):
     J = 0.5
     B = np.arange(-0.1, 0.11, 0.02)
@@ -184,25 +179,42 @@ def changingB(lattice):
     plt.show()
 
 
-def changingJ(lattice):
-    J = np.arange(0, 1.1, 0.1)
-    B = -0.05
-    N_x = 32
-    N_y = 32
-    n_sweeps = 30
+# Investigate the effect of varying the exchange force.
+# Output magnetisation per spin with no external field applied for
+# values of  0<=J/kT<=1.
+# Compare to analytic prediction
+
+
+def changingJ(J: np.ndarray, n_x: int, n_y: int, n_sweeps: int) -> list:
+    B = 0
+    n_sweeps = 50
+    lattice = generate_lattice(n_x, n_y)
+    result = []
     for j in J:
         l = lattice.copy()
         M_per_spin = [m_per_spin(l)]
         for n in range(n_sweeps):
             l = metropolis(l, j, B)
             M_per_spin.append(m_per_spin(l))
-        plt.plot(np.arange(0, n_sweeps + 1), M_per_spin, label=f"J = {j:.2f}")
-    # plt.xlabel("Number of Sweeps")
-    # plt.ylabel("Magnetisation per Spin")
+        result.append(M_per_spin)
+
+    return [result[i][-1] for i in range(len(result))]
+
+
+def analytical_changing_J(J: np.ndarray) -> np.ndarray:
+    z = np.exp(-2 * J)
+    m_s = -((1 + z**2) ** 0.25) * (1 - 6 * z**2 + z * 4) ** 0.125 / np.sqrt(1 - z**2)
+    return m_s
+
+
+def plot_Mperspin_v_changing_J():
+    j = np.linspace(0, 1, 11)
+    M_s_sim = changingJ(j, 32, 32, 30)
+    M_s_analytical = analytical_changing_J(j)
+    plt.plot(j, M_s_sim, label="simulated result")
+    plt.plot(j, M_s_analytical, label="analytical result")
     plt.legend()
     plt.show()
 
 
-# main2()
-# changingB(L)
-changingJ(L)
+plot_Mperspin_v_changing_J()
