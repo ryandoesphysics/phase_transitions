@@ -1,6 +1,7 @@
 from phase_transitions import quantities as q
 import numpy as np
 
+
 def metropolis(lattice, n_x, n_y, J, B):
     # for each lattice site,
     # flip the spin, calculate the energy change
@@ -26,8 +27,10 @@ def metropolis(lattice, n_x, n_y, J, B):
                     lattice[j][i] = q.flip(lattice[j][i])
     return lattice
 
+
 def metropolis_n(n_x, n_y, n_sweeps, J, B):
     lattice = q.generate_lattice(n_x, n_y)
     for _ in range(n_sweeps):
-        lattice = metropolis(lattice,n_x,n_y,J,B)
+        lattice = metropolis(lattice, n_x, n_y, J, B)
     return lattice
+

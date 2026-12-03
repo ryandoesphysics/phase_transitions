@@ -32,6 +32,7 @@ plt.rcParams.update(
     }
 )
 
+
 def milestone_plot():
     J = 0.5
     B = -0.05
@@ -41,7 +42,7 @@ def milestone_plot():
     lattice = q.generate_lattice(N_x, N_y)
     M_per_spin = [q.m_per_spin(lattice)]
     for _ in range(n_sweeps):
-        lattice = metro.metropolis(lattice,n_x = N_x,n_y = N_y, J = J, B = B)
+        lattice = metro.metropolis(lattice, n_x=N_x, n_y=N_y, J=J, B=B)
         M_per_spin.append(q.m_per_spin(lattice))
 
     plt.plot(np.arange(1, n_sweeps + 1), M_per_spin)
@@ -50,11 +51,7 @@ def milestone_plot():
     plt.show()
 
 
-def changingB_plot(J = 0.5, 
-                   B = np.arange(-0.1, 0.11, 0.02), 
-                   n_x = 32,
-                   n_y = 32,
-                   n_sweeps = 30):
+def changingB_plot(J=0.5, B=np.arange(-0.1, 0.11, 0.02), n_x=32, n_y=32, n_sweeps=30):
     lattice = q.generate_lattice(n_x, n_y)
     for b in B:
         l = lattice.copy()
@@ -75,11 +72,13 @@ def changingB_plot(J = 0.5,
 # Compare to analytic prediction
 
 
-def changingJ_plot(J: np.ndarray = np.linspace(0, 1, 11),
-                   B: int = 0,
-                   n_x: int = 32,
-                   n_y: int = 32, 
-                   n_sweeps: int = 30):
+def changingJ_plot(
+    J: np.ndarray = np.linspace(0, 1, 11),
+    B: int = 0,
+    n_x: int = 32,
+    n_y: int = 32,
+    n_sweeps: int = 30,
+):
     lattice = q.generate_lattice(n_x, n_y)
     result = []
     for j in J:

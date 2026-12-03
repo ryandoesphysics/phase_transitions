@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 
 # generate n_x * n_y 2d array
 
+
 def generate_lattice(n_x, n_y):
     lattice = np.random.rand(n_y, n_x)
     for j in range(n_y):
@@ -57,7 +58,3 @@ def m_per_spin(lattice):
     for j in range(n_y):
         s_alpha += sum(lattice[j])
     return s_alpha / (n_x * n_y)
-
-
-
-
